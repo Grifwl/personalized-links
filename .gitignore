@@ -1,0 +1,11 @@
+# Personal data: every clone provides its own (see content.example/,
+# .env.example and wrangler.example.jsonc).
+/content/
+.env
+wrangler.jsonc
+
+node_modules/
+dist/
+.wrangler/
+*.log
+.DS_Store

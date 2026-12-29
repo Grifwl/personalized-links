@@ -1,0 +1,35 @@
+{
+  "lang": "en",
+  "url": "https://links.example.com",
+  "profile": {
+    "name": "@ada",
+    "description": "Mathematician and first programmer",
+    "avatar": "images/avatar.svg"
+  },
+  "theme": {
+    "background": "#1f2933",
+    "text": "#ffffff",
+    "buttonBackground": "#ffffff",
+    "buttonText": "#1f2933",
+    "socialIcons": "#ffffff",
+    "font": "system-ui"
+  },
+  "social": [
+    { "type": "github", "url": "https://github.com/example" },
+    { "type": "mail", "url": "mailto:ada@example.com" }
+  ],
+  "items": [
+    {
+      "title": "My blog",
+      "url": "https://example.com/blog",
+      "icon": "images/star.svg"
+    },
+    {
+      "title": "Projects",
+      "links": [
+        { "title": "Analytical Engine", "url": "https://example.com/engine" },
+        { "title": "Note G", "url": "https://example.com/note-g" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+/* Common layout. Colors and font come from the variables that the build
+   generates from the "theme" section of links.json. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 580px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 64px 16px 48px;
+  font-family: var(--font);
+  color: var(--text);
+  text-align: center;
+}
+
+html {
+  background: var(--background);
+}
+
+.avatar {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+h1 {
+  margin: 12px 0 0;
+  font-size: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+header p {
+  margin: 8px 0 0;
+}
+
+section {
+  margin-top: 32px;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 1rem;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+main ul {
+  display: grid;
+  gap: 14px;
+}
+
+/* The side padding leaves the same room on both sides, so titles stay
+   centered on the button whether or not there is an icon. */
+.button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  padding: 8px 64px;
+  background: var(--button-background);
+  color: var(--button-text);
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+
+.button span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.button img {
+  position: absolute;
+  left: 8px;
+  object-fit: cover;
+}
+
+.button:hover {
+  transform: scale(1.02);
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.social a {
+  display: block;
+  padding: 8px;
+  color: var(--social-icons);
+}
+
+.social svg {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
+  .button:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,15 @@
+{
+  // Copy this file to wrangler.jsonc and set your own domain. wrangler.jsonc
+  // is git-ignored, so your domain stays out of the repository.
+  "name": "personalized-links",
+  "compatibility_date": "2026-12-01",
+  // The page is fully static: there is no Worker code, only assets.
+  "assets": {
+    "directory": "./dist"
+  },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "links.example.com", "custom_domain": true }
+  ]
+}
