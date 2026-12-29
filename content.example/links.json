@@ -31,5 +31,13 @@
         { "title": "Note G", "url": "https://example.com/note-g" }
       ]
     }
-  ]
+  ],
+  "footer": {
+    "year": 2026,
+    "owner": "Ada",
+    "url": "https://example.com",
+    "links": [
+      { "title": "Source code", "url": "https://github.com/Grifwl/personalized-links" }
+    ]
+  }
 }

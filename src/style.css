@@ -107,6 +107,15 @@ main ul {
   height: 32px;
 }
 
+.legal {
+  margin: 32px 0 0;
+  font-size: 0.8rem;
+}
+
+.legal a {
+  color: inherit;
+}
+
 a:focus-visible {
   outline: 3px solid var(--text);
   outline-offset: 3px;

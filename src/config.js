@@ -92,6 +92,22 @@ export function normalizeConfig(raw) {
     return [];
   };
 
+  /** Returns the optional small print shown at the very bottom. */
+  const footer = (value) => {
+    if (value === undefined) return null;
+    if (!isObject(value)) {
+      errors.push('footer: expected an object');
+      return null;
+    }
+    return {
+      year: text(String(value.year ?? ''), 'footer.year'),
+      owner: text(value.owner, 'footer.owner'),
+      url: value.url === undefined ? null : url(value.url, 'footer.url'),
+      links: list(value.links, 'footer.links')
+        .map((entry, i) => link(entry, `footer.links[${i}]`)),
+    };
+  };
+
   const profile = isObject(raw.profile) ? raw.profile : {};
   const theme = { ...DEFAULT_THEME, ...(isObject(raw.theme) ? raw.theme : {}) };
 
@@ -135,6 +151,7 @@ export function normalizeConfig(raw) {
           .map((child, j) => link(child, `${where}.links[${j}]`)),
       };
     }),
+    footer: footer(raw.footer),
   };
 
   if (errors.length) {

@@ -53,6 +53,36 @@ function renderItems(items) {
 }
 
 /**
+ * Renders the bottom of the page: social icons and small print.
+ *
+ * @param {object[]} social Social entries with their SVG markup.
+ * @param {?{year: string, owner: string, url: ?string, links: object[]}} footer Small
+ *   print, if there is any.
+ * @returns {string} HTML footer, or an empty string if it has no content.
+ */
+function renderFooter(social, footer) {
+  const parts = [];
+  if (social.length) {
+    parts.push(`<ul class="social">
+        ${social.map(({ type, url, svg }) =>
+    `<li><a href="${escapeHtml(url)}" target="_blank" rel="me noopener" aria-label="${escapeHtml(type)}">${svg}</a></li>`).join('\n        ')}
+      </ul>`);
+  }
+  if (footer) {
+    const anchor = (url, label) => `<a href="${escapeHtml(url)}">${escapeHtml(label)}</a>`;
+    const { year, owner, url, links } = footer;
+    parts.push(`<p class="legal">${[
+      `© ${escapeHtml(year)} ${url ? anchor(url, owner) : escapeHtml(owner)}`,
+      ...links.map((link) => anchor(link.url, link.title)),
+    ].join(' · ')}</p>`);
+  }
+  return parts.length ? `
+    <footer>
+      ${parts.join('\n      ')}
+    </footer>` : '';
+}
+
+/**
  * Renders the whole page.
  *
  * @param {object} config Normalized configuration whose image paths have been
@@ -81,14 +111,6 @@ export function renderPage(config, { stylesheet, favicon, preview }) {
     `<link rel="stylesheet" href="${stylesheet}">`,
   ].filter(Boolean);
 
-  const social = config.social.length ? `
-    <footer>
-      <ul class="social">
-        ${config.social.map(({ type, url, svg }) =>
-    `<li><a href="${escapeHtml(url)}" target="_blank" rel="me noopener" aria-label="${escapeHtml(type)}">${svg}</a></li>`).join('\n        ')}
-      </ul>
-    </footer>` : '';
-
   return `<!DOCTYPE html>
 <html lang="${escapeHtml(config.lang)}">
   <head>
@@ -103,7 +125,7 @@ export function renderPage(config, { stylesheet, favicon, preview }) {
       <p>${description}</p>` : ''}
     </header>
     <main>${renderItems(config.items)}
-    </main>${social}
+    </main>${renderFooter(config.social, config.footer)}
   </body>
 </html>
 `;

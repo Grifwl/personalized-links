@@ -37,6 +37,7 @@ repository. That also means that Git does not keep a copy of them; see
 | `theme` | `background`, `text`, `buttonBackground`, `buttonText` and `socialIcons`, as hex colors; `font`, a font name; and `fontFile`, the path of a WOFF2 file if the font is not a system one. |
 | `social` | Row of icons at the bottom: a list of `type` and `url`. |
 | `items` | Links and groups, in display order. |
+| `footer` | Copyright line at the bottom: `year` and `owner`; optionally `url`, where the owner's name links to; and `links`, a list of `title` and `url`, for example to the source code. |
 
 - **Link:** `title`, `url` and, optionally, `icon`, the path of an image.
 - **Group:** `title` and `links`, a list of links.

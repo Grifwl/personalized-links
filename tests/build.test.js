@@ -39,6 +39,19 @@ test('keeps the previous output when the content is broken', async (t) => {
   assert.deepEqual(await readdir(outDir, { recursive: true }), before);
 });
 
+test('renders the small print only when it is configured', () => {
+  const assets = { stylesheet: '/s.css', favicon: null, preview: null };
+  const render = (footer) =>
+    renderPage(normalizeConfig({ profile: { name: 'Ada' }, footer }), assets);
+  assert.ok(!render(undefined).includes('<footer>'));
+  const html = render({
+    year: 2026,
+    owner: 'Ada',
+    links: [{ title: 'Source code', url: 'https://example.com/code' }],
+  });
+  assert.ok(html.includes('© 2026 Ada · <a href="https://example.com/code">Source code</a>'));
+});
+
 test('escapes text and keeps loose links and groups in order', () => {
   const link = (title) => ({ title, url: 'https://example.com/?a=1&b="2"' });
   const config = normalizeConfig({
