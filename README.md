@@ -69,6 +69,12 @@ If the folder is not available, the build shows a warning and carries on.
 2. Run `npx wrangler login` once.
 3. Run `npm run deploy`.
 
+If that address is already in use, for example by a redirect, first delete
+its DNS record and its redirect rule in the Cloudflare dashboard; otherwise
+the deploy fails. Deploy right afterwards and wait a minute before opening
+the page: DNS servers that are asked for the address while it does not exist
+can remember that answer for up to 30 minutes.
+
 The page is plain static files, so any other hosting also works: run
 `npm run build` and upload `dist/`. The `_headers` file is specific to
 Cloudflare.
